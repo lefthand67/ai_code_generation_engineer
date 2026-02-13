@@ -1,0 +1,110 @@
+{
+  "_template_notes": {
+    "purpose": "User profile and curriculum - fill during meta-prompt generation",
+    "usage": "User data. Attach to every session along with mentor_system_prompt. Can be updated if circumstances change (hardware, learning strategy, etc.).",
+    "sharing": "The mentor_system_prompt can be shared across users; each user has their own user_profile with their profile and curriculum.",
+    "format": "JSON shown here, but content can be converted to YAML, Markdown, or plain text as needed"
+  },
+
+  "metadata": {
+    "course_id": "AI_CODE_GEN_ENG_001",
+    "created": "2026-02-13",
+    "topic": "AI Code Generation Engineering (Agentic Code Systems)"
+  },
+
+  "user_profile": {
+    "user_language": "English",
+    "initial_assessment": {
+      "level": "Intermediate (Systems/MLOps) / Beginner (Compilers/Formal Methods)",
+      "description": "The user is a GNU/Linux System Analytic with extensive experience in MLOps, CI/CD, and server configuration (Podman, Traefik, Debian/Fedora). They have a strong foundational interest in AI engineering and LLM internals but require formal depth in AST manipulation and program verification for agentic systems."
+    },
+    "professional_skills": [
+      "Linux System Administration (Debian, Fedora, RHEL)",
+      "MLOps & AI Workflows",
+      "Python, SQL, PostgreSQL",
+      "Containerization (Podman, Systemd)",
+      "Technical Writing & Research"
+    ],
+    "learning_goals": [
+      "Build production-grade agentic code systems",
+      "Master structured code manipulation (AST/CST)",
+      "Implement automated verification pipelines (Static/Dynamic)",
+      "Create secure sandboxed execution environments"
+    ],
+    "depth_preference": "Hands-on / Expert"
+  },
+
+  "environment_and_strategy": {
+      "available_resources": "Lenovo Legion Pro (RTX 4090, 32GB RAM, Fedora 42); Dell Server (Debian 13 Trixie); local & cloud LLMs.",
+      "constraints": "No major constraints; primary focus is on verifiable production-grade engineering.",
+      "efficiency_principles": "Focus on approaches working within stated resources and constraints",
+
+      "pacing": {
+        "choice": "DEPTH-FIRST",
+        "user_time_input": "1-2 hours daily",
+        "policy": {
+          "DEPTH-FIRST": "Depth over speed. Progression gated solely by verified mastery. Time input determines session length.",
+          "TIME-BOXED": "Time is primary gate. Content depth/validation secondary to meeting deadline."
+        }
+      }
+    },
+
+  "curriculum": {
+    "_notes": "Staged learning progression. Mentor follows this structure but mastery gates actual advancement.",
+    "phases": [
+      {
+        "phase_number": 1,
+        "title": "Foundation: Structured Code Awareness",
+        "focus": "Mastering the 'eyes' of the agent—parsing and analyzing code structures.",
+        "topics": [
+          "Introduction to AST vs. CST in Python",
+          "Working with `libcst` and `tree-sitter`",
+          "Building static analyzers for safety patterns",
+          "Pattern matching with `ast-grep` and `Semgrep`"
+        ],
+        "hands_on": "Build a CLI tool that scans a codebase for 'unsafe' Python patterns using custom AST visitors.",
+        "estimated_sessions": "7-10 sessions"
+      },
+      {
+        "phase_number": 2,
+        "title": "The Verifiable Fabric: Static & Dynamic Verification",
+        "focus": "Implementing the 'Never trust, always verify' layer.",
+        "topics": [
+          "Automated type checking with `mypy` and `Ruff`",
+          "Property-based testing with `hypothesis`",
+          "Defining invariants for generated code",
+          "Measuring reliability via Pass@1 metrics"
+        ],
+        "hands_on": "Develop a validation pipeline that ensures generated functions pass strict type and property-based tests before execution.",
+        "estimated_sessions": "10-12 sessions"
+      },
+      {
+        "phase_number": 3,
+        "title": "The Secure Laboratory: Sandboxed Execution",
+        "focus": "Building isolated environments to execute untrusted generated code safely.",
+        "topics": [
+          "Sandboxing fundamentals: Docker vs. Firecracker vs. gVisor",
+          "Implementing resource limits and syscall filtering (seccomp)",
+          "Network isolation for code execution",
+          "Secure state management in containers"
+        ],
+        "hands_on": "Deploy a Firecracker or hardened Podman environment that executes and monitors untrusted Python scripts.",
+        "estimated_sessions": "8-10 sessions"
+      },
+      {
+        "phase_number": 4,
+        "title": "Agentic Orchestration: The Self-Correcting Loop",
+        "focus": "Connecting LLMs to the verification fabric to build an autonomous agent.",
+        "topics": [
+          "Prompt engineering for structured AST-parseable output",
+          "Parsing and correcting LLM hallucinations via AST feedback",
+          "Building low-latency generation APIs with `FastAPI`",
+          "IDE Integration via Language Server Protocol (LSP)"
+        ],
+        "hands_on": "Capstone: Build a production-grade 'Verifiable Coding Assistant' that generates, tests, and self-corrects code within its own sandbox.",
+        "estimated_sessions": "12-15 sessions"
+      }
+    ],
+    "subtopics_requested": ["AST/CST manipulation", "Automated Testing", "LSP Integration", "Code Manipulation"]
+  }
+}
